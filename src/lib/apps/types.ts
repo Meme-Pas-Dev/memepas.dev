@@ -102,8 +102,8 @@ export interface ResolvedFile {
 	size: number | null;
 	checksums: { name: string; url: string }[];
 	/**
-	 * Faux quand la dernière release a été lue mais ne contient pas encore ce fichier :
-	 * le site affiche alors « Bientôt disponible » à la place du lien.
+	 * Faux quand aucune release récente ne contient ce fichier (jamais publié) : le site
+	 * affiche alors « Bientôt disponible » à la place du lien.
 	 */
 	available: boolean;
 }

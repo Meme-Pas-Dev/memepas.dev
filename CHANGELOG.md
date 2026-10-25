@@ -1,5 +1,20 @@
 # Changelog / Journal des modifications
 
+## [1.2.5] - 2026-10-25
+
+### English
+
+- Downloads: a file that is still being attached to a new release (for example the
+  Windows installer, built last) no longer shows as “Coming soon”: its button leads to
+  the release page. “Coming soon” is kept for files never published yet.
+
+### Français
+
+- Téléchargements : un fichier encore en cours d'ajout à une nouvelle release (par
+  exemple l'installateur Windows, compilé en dernier) n'est plus affiché « Bientôt
+  disponible » : son bouton mène à la page de la release. « Bientôt disponible » reste
+  réservé aux fichiers jamais publiés.
+
 ## [1.2.4] - 2026-10-25
 
 ### English

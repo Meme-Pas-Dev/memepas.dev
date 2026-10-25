@@ -14,12 +14,23 @@ interface GitHubRelease {
 	tag_name: string;
 	published_at: string | null;
 	html_url: string;
+	draft: boolean;
+	prerelease: boolean;
 	assets: GitHubAsset[];
 }
 
-const cache = new Map<string, Promise<GitHubRelease | null>>();
+/** Dernière release, et noms des fichiers joints aux releases récentes (elle comprise). */
+interface Releases {
+	latest: GitHubRelease;
+	knownAssets: string[];
+}
 
-async function fetchLatest(repo: string): Promise<GitHubRelease | null> {
+// Nombre de releases récentes consultées pour savoir si un fichier a déjà été publié.
+const RECENT_RELEASES = 10;
+
+const cache = new Map<string, Promise<Releases | null>>();
+
+async function fetchReleases(repo: string): Promise<Releases | null> {
 	const headers: Record<string, string> = {
 		Accept: 'application/vnd.github+json',
 		'X-GitHub-Api-Version': '2022-11-28',
@@ -30,22 +41,31 @@ async function fetchLatest(repo: string): Promise<GitHubRelease | null> {
 	if (token) headers.Authorization = `Bearer ${token}`;
 
 	try {
-		const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
+		const response = await fetch(
+			`https://api.github.com/repos/${repo}/releases?per_page=${RECENT_RELEASES}`,
+			{ headers }
+		);
 		if (!response.ok) {
 			console.warn(`[releases] ${repo} : réponse ${response.status}, liens génériques utilisés.`);
 			return null;
 		}
-		return (await response.json()) as GitHubRelease;
+		// Comme /releases/latest : ni brouillon ni préversion, la plus récente en premier.
+		const releases = ((await response.json()) as GitHubRelease[]).filter((r) => !r.draft && !r.prerelease);
+		if (releases.length === 0) {
+			console.warn(`[releases] ${repo} : aucune release publiée, liens génériques utilisés.`);
+			return null;
+		}
+		return { latest: releases[0], knownAssets: releases.flatMap((r) => r.assets.map((a) => a.name)) };
 	} catch (error) {
 		console.warn(`[releases] ${repo} : ${String(error)}, liens génériques utilisés.`);
 		return null;
 	}
 }
 
-function getLatest(repo: string): Promise<GitHubRelease | null> {
+function getReleases(repo: string): Promise<Releases | null> {
 	let pending = cache.get(repo);
 	if (!pending) {
-		pending = fetchLatest(repo);
+		pending = fetchReleases(repo);
 		cache.set(repo, pending);
 	}
 	return pending;
@@ -53,7 +73,8 @@ function getLatest(repo: string): Promise<GitHubRelease | null> {
 
 export async function resolveRelease(app: AppDefinition): Promise<ResolvedRelease> {
 	const base = `https://github.com/${app.repo}/releases`;
-	const release = await getLatest(app.repo);
+	const releases = await getReleases(app.repo);
+	const release = releases?.latest ?? null;
 
 	// Sans release lisible : liens vers la dernière release, qui restent valables.
 	const latestDownload = (name: string) => `${base}/latest/download/${name}`;
@@ -76,16 +97,22 @@ export async function resolveRelease(app: AppDefinition): Promise<ResolvedReleas
 			};
 		}
 		const stableName = !/X\.Y\.Z/.test(spec.example);
+		// Fichier absent de la dernière release : s'il figure dans une release récente, elle
+		// est en cours de constitution (les fichiers sont joints au fil des compilations) et
+		// le lien mène à sa page ; sinon, il n'a jamais été publié (« Bientôt disponible »).
+		// Releases illisibles : on suppose qu'il existe (liens vers la dernière release).
+		const published = releases === null || releases.knownAssets.some((name) => spec.pattern.test(name));
+		if (release && published) {
+			console.warn(`[releases] ${app.repo} : ${spec.id} absent de ${release.tag_name}, lien vers la release.`);
+		}
 		return {
 			id: spec.id,
 			platform: spec.platform,
 			name: spec.example,
-			url: stableName ? latestDownload(spec.example) : `${base}/latest`,
+			url: stableName ? latestDownload(spec.example) : (release?.html_url ?? `${base}/latest`),
 			size: null,
 			checksums,
-			// Release lue sans ce fichier : il n'est pas encore publié. Release illisible : on
-			// suppose qu'il existe (liens vers la dernière release).
-			available: release === null
+			available: published
 		};
 	});
 
