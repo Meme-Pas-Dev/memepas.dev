@@ -1,6 +1,6 @@
 import type { AppDefinition } from './types';
 
-// Textes repris du README public du dépôt Quayline.
+// Textes repris du README public du dépôt Quayline (à jour de la version 1.14.0).
 
 const coprCommands = 'sudo dnf copr enable matt-mpd/quayline\nsudo dnf install quayline';
 
@@ -110,7 +110,7 @@ export const quayline: AppDefinition = {
 				deb: { label: 'Debian, Ubuntu (.deb)', note: 'Debian 12+, Ubuntu 22.04+ · x86_64 · préversion, sans mise à jour automatique' },
 				flatpak: { label: 'Flatpak', note: 'Runtime GNOME de Flathub · sans mise à jour automatique' },
 				dmg: { label: 'macOS', note: 'Apple Silicon · signée et notarisée par Apple' },
-				exe: { label: 'Windows 11', note: 'x64 · préversion' }
+				exe: { label: 'Windows 11', note: 'x64 · sans mise à jour automatique' }
 			},
 			smartscreen:
 				'Installateur pas encore signé : SmartScreen affichera une alerte. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».',
@@ -120,7 +120,7 @@ export const quayline: AppDefinition = {
 					icon: 'terminal',
 					tint: 'lilac',
 					title: 'Terminal et SFTP',
-					text: 'Terminal SSH à onglets et explorateur SFTP en double panneau (glisser-déposer, transferts en arrière-plan, permissions), ouverture de l’un depuis l’autre. Terminal local dans un onglet, à côté des sessions SSH (`Ctrl+Maj+T`, `Cmd+T` sous macOS), sauf dans le Flatpak qui reste isolé du système.'
+					text: 'Terminal SSH à onglets et explorateur SFTP en double panneau (glisser-déposer, transferts en arrière-plan, permissions, tri par colonne), ouverture de l’un depuis l’autre ; tmux et vim peuvent copier dans votre presse-papiers (OSC 52, en écriture seule). Terminal local dans un onglet, à côté des sessions SSH (`Ctrl+Maj+T`, `Cmd+T` sous macOS), sauf dans le Flatpak qui reste isolé du système.'
 				},
 				{
 					icon: 'pencil',
@@ -132,7 +132,7 @@ export const quayline: AppDefinition = {
 					icon: 'lock',
 					tint: 'mint',
 					title: 'Coffre chiffré',
-					text: 'Serveurs, mots de passe et clés SSH, avec export et import chiffrés pour la sauvegarde ou le passage à un autre ordinateur.'
+					text: 'Serveurs, mots de passe et clés SSH, avec export et import chiffrés pour la sauvegarde ou le passage à un autre ordinateur. Une identité se crée sans quitter le formulaire d’un nouvel hôte.'
 				},
 				{
 					icon: 'key',
@@ -150,7 +150,7 @@ export const quayline: AppDefinition = {
 					icon: 'shield-check',
 					tint: 'mint',
 					title: 'Vérifications et hygiène',
-					text: 'Vérification des clés d’hôte (alerte bloquante si elle change), copie des mots de passe avec effacement automatique du presse-papiers, mises à jour signalées par l’application (installées en un clic sous macOS), thème clair ou sombre.'
+					text: 'Vérification des clés d’hôte (alerte bloquante si elle change), copie des mots de passe avec effacement automatique du presse-papiers (exclue de son historique), mises à jour signalées par l’application (installées en un clic sous macOS), thème clair ou sombre.'
 				}
 			],
 			security: {
@@ -172,7 +172,7 @@ export const quayline: AppDefinition = {
 					{
 						icon: 'files', tint: 'lilac',
 						title: 'Une seule copie à la fois',
-						text: 'Le fichier du coffre est réservé à la copie qui l’a déverrouillé : deux copies ne peuvent pas écraser les modifications l’une de l’autre.'
+						text: 'Un second lancement ramène la fenêtre ouverte au premier plan, et le fichier du coffre est réservé à la copie qui l’a déverrouillé : deux copies ne peuvent pas écraser les modifications l’une de l’autre.'
 					},
 					{
 						icon: 'app-window', tint: 'sand',
@@ -288,7 +288,11 @@ export const quayline: AppDefinition = {
 						{ type: 'code', code: 'gpg --import signing-key.asc\ngpg --verify SHA256SUMS.windows.asc SHA256SUMS.windows' },
 						{
 							type: 'p',
-							text: 'Les clés de sécurité (FIDO2) passent par la fenêtre de Windows (choix de la clé, code PIN, toucher). Le terminal local est désactivé par défaut sous Windows : il s’active dans Réglages → Terminal. Le coffre est rangé dans `%APPDATA%\\dev.memepas.quayline\\`.'
+							text: 'Les clés de sécurité (FIDO2) passent par la fenêtre de Windows (choix de la clé, code PIN, toucher). Le coffre est rangé dans `%APPDATA%\\dev.memepas.quayline\\`.'
+						},
+						{
+							type: 'p',
+							text: 'Deux différences avec Linux et macOS, tant que l’installateur n’est pas signé : les mises à jour s’installent à la main (l’application annonce les nouvelles versions, à installer de la même façon ; le coffre est conservé), et le terminal local est désactivé par défaut (Réglages → Terminal), car certains logiciels de sécurité d’entreprise (EDR) bloquent un programme non signé qui ouvre une console.'
 						}
 					]
 				}
@@ -332,7 +336,7 @@ export const quayline: AppDefinition = {
 				deb: { label: 'Debian, Ubuntu (.deb)', note: 'Debian 12+, Ubuntu 22.04+ · x86_64 · preview, no automatic updates' },
 				flatpak: { label: 'Flatpak', note: 'GNOME runtime from Flathub · no automatic updates' },
 				dmg: { label: 'macOS', note: 'Apple Silicon · signed and notarized by Apple' },
-				exe: { label: 'Windows 11', note: 'x64 · preview' }
+				exe: { label: 'Windows 11', note: 'x64 · no automatic updates' }
 			},
 			smartscreen:
 				'The installer is not signed yet: SmartScreen will show a warning. Click “More info”, then “Run anyway”.',
@@ -342,7 +346,7 @@ export const quayline: AppDefinition = {
 					icon: 'terminal',
 					tint: 'lilac',
 					title: 'Terminal and SFTP',
-					text: 'Tabbed SSH terminal and dual-pane SFTP browser (drag and drop, background transfers, permissions); each one opens from the other. Local terminal in a tab, next to SSH sessions (`Ctrl+Shift+T`, `Cmd+T` on macOS), except in the Flatpak, which stays isolated from the system.'
+					text: 'Tabbed SSH terminal and dual-pane SFTP browser (drag and drop, background transfers, permissions, sort by column); each one opens from the other; tmux and vim can copy to your clipboard (OSC 52, write only). Local terminal in a tab, next to SSH sessions (`Ctrl+Shift+T`, `Cmd+T` on macOS), except in the Flatpak, which stays isolated from the system.'
 				},
 				{
 					icon: 'pencil',
@@ -354,7 +358,7 @@ export const quayline: AppDefinition = {
 					icon: 'lock',
 					tint: 'mint',
 					title: 'Encrypted vault',
-					text: 'Servers, passwords and SSH keys, with encrypted export and import for backups or moving to another computer.'
+					text: 'Servers, passwords and SSH keys, with encrypted export and import for backups or moving to another computer. An identity can be created without leaving the new host form.'
 				},
 				{
 					icon: 'key',
@@ -372,7 +376,7 @@ export const quayline: AppDefinition = {
 					icon: 'shield-check',
 					tint: 'mint',
 					title: 'Checks and hygiene',
-					text: 'Host key verification (blocking alert if it changes), password copy with automatic clipboard clearing, updates announced by the app (one-click install on macOS), light or dark theme.'
+					text: 'Host key verification (blocking alert if it changes), password copy with automatic clipboard clearing (excluded from clipboard history), updates announced by the app (one-click install on macOS), light or dark theme.'
 				}
 			],
 			security: {
@@ -394,7 +398,7 @@ export const quayline: AppDefinition = {
 					{
 						icon: 'files', tint: 'lilac',
 						title: 'One copy at a time',
-						text: 'The vault file is reserved for the copy that unlocked it: two copies cannot overwrite each other’s changes.'
+						text: 'A second launch brings the open window to the front, and the vault file is reserved for the copy that unlocked it: two copies cannot overwrite each other’s changes.'
 					},
 					{
 						icon: 'app-window', tint: 'sand',
@@ -510,7 +514,11 @@ export const quayline: AppDefinition = {
 						{ type: 'code', code: 'gpg --import signing-key.asc\ngpg --verify SHA256SUMS.windows.asc SHA256SUMS.windows' },
 						{
 							type: 'p',
-							text: 'Security keys (FIDO2) go through Windows’ own window (key choice, PIN, touch). The local terminal is off by default on Windows: turn it on in Settings → Terminal. The vault is stored in `%APPDATA%\\dev.memepas.quayline\\`.'
+							text: 'Security keys (FIDO2) go through Windows’ own window (key choice, PIN, touch). The vault is stored in `%APPDATA%\\dev.memepas.quayline\\`.'
+						},
+						{
+							type: 'p',
+							text: 'Two differences with Linux and macOS, as long as the installer is not signed: updates are installed by hand (the app announces new versions, to install the same way; the vault is kept), and the local terminal is off by default (Settings → Terminal), as some corporate security software (EDR) blocks an unsigned program that opens a console.'
 						}
 					]
 				}

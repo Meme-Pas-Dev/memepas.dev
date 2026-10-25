@@ -1,5 +1,22 @@
 # Changelog / Journal des modifications
 
+## [1.2.4] - 2026-10-25
+
+### English
+
+- Quayline page brought up to date with versions 1.12.1 to 1.14.0: Windows is no longer
+  a preview (the installation tab lists the two differences that remain while the
+  installer is unsigned), OSC 52 copy, sort by column in SFTP, creating an identity from
+  the new host form, clipboard history and second launch.
+
+### Français
+
+- Page Quayline mise à jour des versions 1.12.1 à 1.14.0 : Windows n'est plus une
+  préversion (l'onglet d'installation indique les deux différences qui restent tant que
+  l'installateur n'est pas signé), copie OSC 52, tri par colonne dans le SFTP, création
+  d'une identité depuis le formulaire d'un nouvel hôte, historique du presse-papiers et
+  second lancement.
+
 ## [1.2.3] - 2026-10-24
 
 ### English
@@ -20,26 +37,26 @@
 
 - Short address `memepas.dev/quayline`, redirected to the Quayline page in the browser's
   language; `quayline.memepas.dev` leads there too, and also serves the
-  `apple-app-site-association` file used by Quayline on iPad.
+  `apple-app-site-association` file used by Quayline.
 
 ### Français
 
 - Adresse courte `memepas.dev/quayline`, redirigée vers la page Quayline dans la langue du
   navigateur ; `quayline.memepas.dev` y mène aussi, et sert également le fichier
-  `apple-app-site-association` utilisé par Quayline sur iPad.
+  `apple-app-site-association` utilisé par Quayline.
 
 ## [1.2.1] - 2026-10-24
 
 ### English
 
 - `/.well-known/apple-app-site-association` file: associates memepas.dev with Quayline
-  (`webcredentials`), for security keys on iPad. The Apple Team ID is supplied at
+  (`webcredentials`), for its security keys. The Apple Team ID is supplied at
   deployment time, not stored in the code.
 
 ### Français
 
 - Fichier `/.well-known/apple-app-site-association` : associe memepas.dev à Quayline
-  (`webcredentials`), pour les clés de sécurité sur iPad. Le Team ID Apple est fourni au
+  (`webcredentials`), pour ses clés de sécurité. Le Team ID Apple est fourni au
   déploiement, il n'est pas dans le code.
 
 ## [1.2.0] - 2026-10-21

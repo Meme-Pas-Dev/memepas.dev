@@ -8,7 +8,7 @@
 //   quayline.memepas.dev, redirigé par une règle Cloudflare) ;
 // - /.well-known/ sert, selon le domaine, le fichier de vérification Flathub (site) et
 //   le fichier apple-app-site-association propre à chaque application, sur son
-//   sous-domaine (quayline.memepas.dev : clés FIDO2 de Quayline sur iPad).
+//   sous-domaine (quayline.memepas.dev : clés FIDO2 de Quayline).
 // Aucun cookie, aucun stockage : seule l'en-tête Accept-Language de la requête est lue.
 
 import flathubVerifiedApps from './well-known/org.flathub.VerifiedApps.txt';
@@ -68,7 +68,7 @@ function wellKnownFiles(hostname: string): Record<string, WellKnownFile> {
 
 /**
  * Association d'un domaine avec des applications, lue par Apple (sans redirection, en
- * application/json) : le domaine peut alors servir de rpId à leurs clés FIDO2 sur iPad.
+ * application/json) : le domaine peut alors servir de rpId à leurs clés FIDO2.
  * Le Team ID n'est pas dans le code : il est fourni au déploiement. Sans lui (ou s'il
  * n'a pas la forme attendue, dix lettres majuscules ou chiffres), l'adresse répond 404.
  */
