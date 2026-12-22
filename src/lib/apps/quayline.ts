@@ -321,10 +321,10 @@ export const quayline: AppDefinition = {
 				'Explorateur SFTP en double panneau ; la session est marquée « Post-quantique »',
 				'Génération d’une clé post-quantique (ML-DSA-44 + Ed25519)',
 				'Éditeur intégré, avec coloration syntaxique d’un fichier YAML',
-				'Écran de verrouillage : mot de passe maître, clé de sécurité ou Pocket ID',
+				'Écran de verrouillage : mot de passe maître, clé de sécurité ou fournisseur d’identité OpenID Connect (ici Pocket ID)',
 				'Réglages généraux : apparence et mises à jour',
 				'Réglages de sécurité : verrouillage, échange de clés post-quantique, presse-papiers et délai de reconnexion',
-				'Moyens de déverrouillage : clés de sécurité FIDO2 et Pocket ID',
+				'Moyens de déverrouillage : clés de sécurité FIDO2 et fournisseur d’identité (ici Pocket ID)',
 				'Réglages du terminal : thème, taille de police et terminal local'
 			]
 		},
@@ -560,10 +560,10 @@ export const quayline: AppDefinition = {
 				'Dual-pane SFTP browser; the session is marked “Post-quantum”',
 				'Generating a post-quantum key (ML-DSA-44 + Ed25519)',
 				'Built-in editor, with syntax highlighting for a YAML file',
-				'Lock screen: master password, security key or Pocket ID',
+				'Lock screen: master password, security key or OpenID Connect identity provider (here Pocket ID)',
 				'General settings: appearance and updates',
 				'Security settings: lock, post-quantum key exchange, clipboard and sign-in grace period',
-				'Unlock methods: FIDO2 security keys and Pocket ID',
+				'Unlock methods: FIDO2 security keys and identity provider (here Pocket ID)',
 				'Terminal settings: theme, font size and local terminal'
 			]
 		}

@@ -1,5 +1,18 @@
 # Changelog / Journal des modifications
 
+## [1.3.1] - 2026-12-22
+
+### English
+
+- Quayline screenshots: the captions of the lock screen and the unlock methods name
+  the OpenID Connect identity provider in general, Pocket ID being the one shown.
+
+### Français
+
+- Captures de Quayline : les légendes de l'écran de verrouillage et des moyens de
+  déverrouillage parlent du fournisseur d'identité OpenID Connect en général, Pocket ID
+  étant celui qui est montré.
+
 ## [1.3.0] - 2026-12-22
 
 ### English
