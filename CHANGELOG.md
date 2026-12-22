@@ -1,5 +1,20 @@
 # Changelog / Journal des modifications
 
+## [1.3.0] - 2026-12-22
+
+### English
+
+- Quayline page brought up to date with version 1.17.0: post-quantum SSH (feature card,
+  security point and “Post-quantum” badge), screenshots of the 1.17.0 interface, with a
+  new one of post-quantum key generation, and refreshed preview images.
+
+### Français
+
+- Page Quayline mise à jour de la version 1.17.0 : SSH post-quantique (carte de
+  fonctionnalité, point de sécurité et badge « Post-quantique »), captures de
+  l'interface 1.17.0, dont une nouvelle sur la génération d'une clé post-quantique, et
+  images d'aperçu renouvelées.
+
 ## [1.2.5] - 2026-10-25
 
 ### English

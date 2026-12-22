@@ -1,6 +1,7 @@
 // Pictos du site : icônes Lucide désignées par leur nom, et teintes des pastilles.
 import Accessibility from '@lucide/svelte/icons/accessibility';
 import AppWindow from '@lucide/svelte/icons/app-window';
+import Atom from '@lucide/svelte/icons/atom';
 import Award from '@lucide/svelte/icons/award';
 import BadgeCheck from '@lucide/svelte/icons/badge-check';
 import Box from '@lucide/svelte/icons/box';
@@ -41,6 +42,7 @@ import type { Platform } from '$lib/apps/types';
 export const icons = {
 	accessibility: Accessibility,
 	'app-window': AppWindow,
+	atom: Atom,
 	award: Award,
 	'badge-check': BadgeCheck,
 	box: Box,

@@ -1,6 +1,6 @@
 import type { AppDefinition } from './types';
 
-// Textes repris du README public du dépôt Quayline (à jour de la version 1.14.0).
+// Textes repris du README public du dépôt Quayline (à jour de la version 1.17.0).
 
 const coprCommands = 'sudo dnf copr enable matt-mpd/quayline\nsudo dnf install quayline';
 
@@ -73,12 +73,13 @@ export const quayline: AppDefinition = {
 	// Nom écrit comme dans la barre latérale de l'application : Inter Variable, 700, −0,01 em.
 	nameClass: 'app-name-inter',
 	icon: '/apps/quayline/icon.svg',
-	// Captures du dépôt de développement (docs/medias), interface 1.12.0, données fictives.
+	// Captures du dépôt de développement (docs/medias), interface 1.17.0, données fictives.
 	screenshots: [
 		{ name: '01-hotes', width: 2560, height: 1600 },
 		{ name: '02-terminal', width: 2560, height: 1600 },
 		{ name: '11-terminal-local', width: 2560, height: 1600 },
 		{ name: '03-sftp', width: 2560, height: 1600 },
+		{ name: '13-generation-cle', width: 2560, height: 1600 },
 		{ name: '04-editeur', width: 2560, height: 1600 },
 		{ name: '05-verrouillage', width: 2560, height: 1600 },
 		{ name: '08-reglages', width: 2560, height: 1600 },
@@ -103,7 +104,8 @@ export const quayline: AppDefinition = {
 				{ label: 'Logiciel libre · GPL-3.0', icon: 'scale' },
 				{ label: 'Aucune télémétrie', icon: 'eye-off' },
 				{ label: 'Paquets signés', icon: 'badge-check' },
-				{ label: 'FIDO2 · OpenID Connect', icon: 'key' }
+				{ label: 'FIDO2 · OpenID Connect', icon: 'key' },
+				{ label: 'Post-quantique', icon: 'atom' }
 			],
 			files: {
 				rpm: { label: 'Fedora (RPM)', note: 'KDE Plasma et GNOME · x86_64 · sans mise à jour automatique' },
@@ -121,6 +123,12 @@ export const quayline: AppDefinition = {
 					tint: 'lilac',
 					title: 'Terminal et SFTP',
 					text: 'Terminal SSH à onglets et explorateur SFTP en double panneau (glisser-déposer, transferts en arrière-plan, permissions, tri par colonne), ouverture de l’un depuis l’autre ; tmux et vim peuvent copier dans votre presse-papiers (OSC 52, en écriture seule). Terminal local dans un onglet, à côté des sessions SSH (`Ctrl+Maj+T`, `Cmd+T` sous macOS), sauf dans le Flatpak qui reste isolé du système.'
+				},
+				{
+					icon: 'atom',
+					tint: 'mint',
+					title: 'SSH post-quantique',
+					text: 'Chiffrement post-quantique automatique avec OpenSSH 9.0 et plus récent (échange de clés hybride ML-KEM ou NTRU Prime, associé à X25519), exigible dans les réglages. Clés ML-DSA-44 + Ed25519 pour les serveurs OpenSSH 10.6 et plus récents. Chaque session indique son niveau de protection.'
 				},
 				{
 					icon: 'pencil',
@@ -178,6 +186,11 @@ export const quayline: AppDefinition = {
 						icon: 'app-window', tint: 'sand',
 						title: 'Interface isolée',
 						text: 'Aucun secret ne repart vers l’interface web ; politique de sécurité stricte, aucune ressource distante.'
+					},
+					{
+						icon: 'atom', tint: 'mint',
+						title: 'Prêt pour l’après-quantique',
+						text: 'Un ordinateur quantique pourrait un jour déchiffrer les échanges enregistrés aujourd’hui. Quayline négocie un échange de clés hybride post-quantique dès que le serveur le permet, et peut refuser les serveurs qui ne le proposent pas.'
 					},
 					{
 						icon: 'file-check', tint: 'mint',
@@ -305,11 +318,12 @@ export const quayline: AppDefinition = {
 				'Liste des hôtes, rangés par groupes',
 				'Session SSH dans le terminal à onglets',
 				'Terminal local dans un onglet, à côté d’une session SSH',
-				'Explorateur SFTP en double panneau, avec la colonne des permissions',
+				'Explorateur SFTP en double panneau ; la session est marquée « Post-quantique »',
+				'Génération d’une clé post-quantique (ML-DSA-44 + Ed25519)',
 				'Éditeur intégré, avec coloration syntaxique d’un fichier YAML',
 				'Écran de verrouillage : mot de passe maître, clé de sécurité ou Pocket ID',
 				'Réglages généraux : apparence et mises à jour',
-				'Réglages de sécurité : verrouillage, presse-papiers et délai de reconnexion',
+				'Réglages de sécurité : verrouillage, échange de clés post-quantique, presse-papiers et délai de reconnexion',
 				'Moyens de déverrouillage : clés de sécurité FIDO2 et Pocket ID',
 				'Réglages du terminal : thème, taille de police et terminal local'
 			]
@@ -329,7 +343,8 @@ export const quayline: AppDefinition = {
 				{ label: 'Free software · GPL-3.0', icon: 'scale' },
 				{ label: 'No telemetry', icon: 'eye-off' },
 				{ label: 'Signed packages', icon: 'badge-check' },
-				{ label: 'FIDO2 · OpenID Connect', icon: 'key' }
+				{ label: 'FIDO2 · OpenID Connect', icon: 'key' },
+				{ label: 'Post-quantum', icon: 'atom' }
 			],
 			files: {
 				rpm: { label: 'Fedora (RPM)', note: 'KDE Plasma and GNOME · x86_64 · no automatic updates' },
@@ -347,6 +362,12 @@ export const quayline: AppDefinition = {
 					tint: 'lilac',
 					title: 'Terminal and SFTP',
 					text: 'Tabbed SSH terminal and dual-pane SFTP browser (drag and drop, background transfers, permissions, sort by column); each one opens from the other; tmux and vim can copy to your clipboard (OSC 52, write only). Local terminal in a tab, next to SSH sessions (`Ctrl+Shift+T`, `Cmd+T` on macOS), except in the Flatpak, which stays isolated from the system.'
+				},
+				{
+					icon: 'atom',
+					tint: 'mint',
+					title: 'Post-quantum SSH',
+					text: 'Automatic post-quantum encryption with OpenSSH 9.0 and later (hybrid ML-KEM or NTRU Prime key exchange, combined with X25519), which can be required in settings. ML-DSA-44 + Ed25519 keys for OpenSSH 10.6 and later servers. Each session shows its level of protection.'
 				},
 				{
 					icon: 'pencil',
@@ -404,6 +425,11 @@ export const quayline: AppDefinition = {
 						icon: 'app-window', tint: 'sand',
 						title: 'Isolated interface',
 						text: 'No secret is ever sent back to the web interface; strict content security policy, no remote resources.'
+					},
+					{
+						icon: 'atom', tint: 'mint',
+						title: 'Ready for the post-quantum era',
+						text: 'A quantum computer could one day decrypt traffic recorded today. Quayline negotiates a hybrid post-quantum key exchange whenever the server supports it, and can refuse servers that don’t.'
 					},
 					{
 						icon: 'file-check', tint: 'mint',
@@ -531,11 +557,12 @@ export const quayline: AppDefinition = {
 				'Host list, organised in groups',
 				'SSH session in the tabbed terminal',
 				'Local terminal in a tab, next to an SSH session',
-				'Dual-pane SFTP browser, with the permissions column',
+				'Dual-pane SFTP browser; the session is marked “Post-quantum”',
+				'Generating a post-quantum key (ML-DSA-44 + Ed25519)',
 				'Built-in editor, with syntax highlighting for a YAML file',
 				'Lock screen: master password, security key or Pocket ID',
 				'General settings: appearance and updates',
-				'Security settings: lock, clipboard and sign-in grace period',
+				'Security settings: lock, post-quantum key exchange, clipboard and sign-in grace period',
 				'Unlock methods: FIDO2 security keys and Pocket ID',
 				'Terminal settings: theme, font size and local terminal'
 			]
