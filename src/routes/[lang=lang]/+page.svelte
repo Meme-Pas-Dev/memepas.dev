@@ -5,7 +5,9 @@
 	import { site } from '$lib/config';
 	import { localize, t } from '$lib/i18n';
 	import type { Picto as PictoSpec } from '$lib/icons';
+	import { homeNewsCount, news } from '$lib/news';
 	import AppIcon from '$lib/components/AppIcon.svelte';
+	import NewsCard from '$lib/components/NewsCard.svelte';
 	import Picto from '$lib/components/Picto.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { siteJsonLd } from '$lib/structured-data';
@@ -151,6 +153,23 @@
 		</div>
 	</div>
 </section>
+
+{#if news.length > 0}
+	<section id="actualites" class="container latest">
+		<div class="section-head">
+			<div>
+				<p class="eyebrow">{d.news.homeEyebrow}</p>
+				<h2 class="section-title">{d.news.homeTitle}</h2>
+			</div>
+			<a class="more" href={localize(lang, '/news/')}>{d.news.seeAll} →</a>
+		</div>
+		<div class="news-grid">
+			{#each news.slice(0, homeNewsCount) as entry (entry.id)}
+				<NewsCard {entry} {lang} />
+			{/each}
+		</div>
+	</section>
+{/if}
 
 <section id="pourquoi" class="container why">
 	<div class="why-head">
@@ -413,6 +432,16 @@
 		margin: 0;
 		line-height: 1.55;
 		font-size: 15px;
+	}
+
+	.latest {
+		padding-block: clamp(56px, 8vw, 80px) 0;
+		scroll-margin-top: 16px;
+	}
+	.news-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+		gap: 24px;
 	}
 
 	.why {

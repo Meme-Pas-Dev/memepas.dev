@@ -1,5 +1,23 @@
 # Changelog / Journal des modifications
 
+## [1.4.0] - 2026-12-27
+
+### English
+
+- News: a page listing notable new features, security fixes and announcements
+  (`/en/news/`), the three latest on the home page under “What’s new”, and an RSS feed
+  per language. First entries: Quayline 1.15.0, 1.16.0, 1.17.0 and 1.17.1.
+- Navigation: “News” link in the header and footer. On phones, the logo leads home and
+  the four other links stay on one line.
+
+### Français
+
+- Actualités : une page des nouvelles fonctions, correctifs de sécurité et annonces
+  (`/fr/news/`), les trois dernières sur l'accueil sous « Quoi de neuf ? », et un flux
+  RSS par langue. Premières entrées : Quayline 1.15.0, 1.16.0, 1.17.0 et 1.17.1.
+- Navigation : lien « Actualités » dans l'en-tête et le pied de page. Sur téléphone, le
+  logo ramène à l'accueil et les quatre autres liens tiennent sur une ligne.
+
 ## [1.3.1] - 2026-12-22
 
 ### English

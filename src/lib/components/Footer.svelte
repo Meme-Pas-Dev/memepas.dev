@@ -19,6 +19,7 @@
 			<nav aria-label={d.footer.links}>
 				<ul>
 					<li><a href={localize(lang, '/downloads/')}>{d.nav.downloads}</a></li>
+					<li><a href={localize(lang, '/news/')}>{d.nav.news}</a></li>
 					<li><a href={site.github}>{d.footer.github}</a></li>
 					<li><a href={localize(lang, '/legal/')}>{d.footer.legal}</a></li>
 					<li><a href={localize(lang, '/legal/#confidentialite')}>{d.footer.privacy}</a></li>

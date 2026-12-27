@@ -14,9 +14,9 @@
 	const current = $derived(unlocalize(page.url.pathname));
 	const onHome = $derived(current === '/');
 
-	// Sur l'accueil, le lien actif suit la section affichée (Accueil, Applications, À propos).
+	// Sur l'accueil, le lien actif suit la section affichée (Accueil, Applications, Actualités, À propos).
 	// Sans JavaScript, « Accueil » reste le lien actif de toute la page.
-	const sections = ['applications', 'pourquoi'] as const;
+	const sections = ['applications', 'actualites', 'pourquoi'] as const;
 	let section = $state<(typeof sections)[number] | null>(null);
 	onMount(() => {
 		let frame = 0;
@@ -69,7 +69,7 @@
 		</a>
 		<nav aria-label={d.nav.label}>
 			<ul>
-				<li>
+				<li class="home-link">
 					<a href={localize(lang, '/')} data-label={d.nav.home} aria-current={onHome && !section ? 'page' : undefined} onclick={goHome}>{d.nav.home}</a>
 				</li>
 				<li>
@@ -77,6 +77,9 @@
 				</li>
 				<li>
 					<a href={localize(lang, '/downloads/')} data-label={d.nav.downloads} aria-current={current === '/downloads/' ? 'page' : undefined}>{d.nav.downloads}</a>
+				</li>
+				<li>
+					<a href={localize(lang, '/news/')} data-label={d.nav.news} aria-current={current === '/news/' ? 'page' : section === 'actualites' ? 'location' : undefined}>{d.nav.news}</a>
 				</li>
 				<li>
 					<a href={localize(lang, '/#pourquoi')} data-label={d.nav.about} aria-current={section === 'pourquoi' ? 'location' : undefined}>{d.nav.about}</a>
@@ -212,11 +215,22 @@
 			white-space: nowrap;
 		}
 	}
-	/* Très petits écrans (360–380 px) : les quatre liens tiennent encore sur la ligne. */
-	@media (max-width: 380px) {
+	/* Le logo mène déjà à l'accueil : sans ce lien, les quatre autres tiennent sur la ligne. */
+	@media (max-width: 720px) {
+		.home-link {
+			display: none;
+		}
+	}
+	/* Petits écrans (jusqu'à 414 px) : les quatre liens tiennent encore sur la ligne. */
+	@media (max-width: 414px) {
 		nav a {
-			padding: 0 4px;
+			padding: 0 2px;
 			font-size: 13px;
+		}
+	}
+	@media (max-width: 359px) {
+		nav a {
+			font-size: 12px;
 		}
 	}
 </style>

@@ -6,7 +6,7 @@ export const prerender = true;
 export const trailingSlash = 'never';
 
 export function GET() {
-	const paths = ['/', ...appList.map((app) => `/${app.slug}/`), '/downloads/', '/legal/'];
+	const paths = ['/', ...appList.map((app) => `/${app.slug}/`), '/downloads/', '/news/', '/legal/'];
 	const urls = paths
 		.map((path) => {
 			const xDefault = path === '/' ? `${site.url}/` : `${site.url}${localize(defaultLang, path)}`;

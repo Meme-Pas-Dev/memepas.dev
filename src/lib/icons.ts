@@ -19,6 +19,7 @@ import Info from '@lucide/svelte/icons/info';
 import KeyRound from '@lucide/svelte/icons/key-round';
 import Landmark from '@lucide/svelte/icons/landmark';
 import Laptop from '@lucide/svelte/icons/laptop';
+import Megaphone from '@lucide/svelte/icons/megaphone';
 import Lock from '@lucide/svelte/icons/lock';
 import Mail from '@lucide/svelte/icons/mail';
 import Monitor from '@lucide/svelte/icons/monitor';
@@ -60,6 +61,7 @@ export const icons = {
 	key: KeyRound,
 	landmark: Landmark,
 	laptop: Laptop,
+	megaphone: Megaphone,
 	lock: Lock,
 	mail: Mail,
 	monitor: Monitor,

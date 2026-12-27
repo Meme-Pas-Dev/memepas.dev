@@ -8,6 +8,8 @@ export const fr = {
 		downloadsDescription: 'Toutes les applications Meme-Pas-Dev à télécharger, avec leurs empreintes signées.',
 		legalTitle: 'Informations légales',
 		legalDescription: 'Mentions légales, confidentialité, cookies, accessibilité et crédits de memepas.dev.',
+		newsTitle: 'Actualités',
+		newsDescription: 'Les dernières évolutions des applications Meme-Pas-Dev : nouvelles fonctions, correctifs de sécurité et annonces.',
 		notFoundTitle: 'Page introuvable'
 	},
 	nav: {
@@ -16,6 +18,7 @@ export const fr = {
 		home: 'Accueil',
 		apps: 'Applications',
 		downloads: 'Téléchargements',
+		news: 'Actualités',
 		about: 'À propos',
 		otherLang: 'English',
 		otherLangShort: 'EN',
@@ -173,6 +176,20 @@ export const fr = {
 			'Icônes : Lucide — licence ISC',
 			'Applications : licence propre à chaque logiciel (Quayline : GNU GPL version 3 ou ultérieure)'
 		]
+	},
+	news: {
+		title: 'Actualités',
+		intro:
+			'Les nouvelles fonctions et les correctifs de sécurité marquants de chaque application, et les annonces. Le détail de chaque version est dans ses notes de version, sur GitHub.',
+		feed: 'S’abonner (RSS)',
+		feedTitle: 'Meme-Pas-Dev — actualités',
+		kinds: { feature: 'Nouveauté', security: 'Sécurité', announcement: 'Annonce' },
+		appPage: 'Découvrir',
+		releaseNotes: 'Notes de version',
+		readMore: 'En savoir plus',
+		homeEyebrow: 'Actualités',
+		homeTitle: 'Quoi de neuf\u202f?',
+		seeAll: 'Toutes les actualités'
 	},
 	notFound: {
 		title: 'Page introuvable',

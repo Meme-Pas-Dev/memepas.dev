@@ -10,6 +10,8 @@ export const en: typeof fr = {
 		downloadsDescription: 'All Meme-Pas-Dev apps to download, with their signed checksums.',
 		legalTitle: 'Legal information',
 		legalDescription: 'Legal notice, privacy, cookies, accessibility and credits for memepas.dev.',
+		newsTitle: 'News',
+		newsDescription: 'The latest changes to Meme-Pas-Dev apps: new features, security fixes and announcements.',
 		notFoundTitle: 'Page not found'
 	},
 	nav: {
@@ -18,6 +20,7 @@ export const en: typeof fr = {
 		home: 'Home',
 		apps: 'Apps',
 		downloads: 'Downloads',
+		news: 'News',
 		about: 'About',
 		otherLang: 'Français',
 		otherLangShort: 'FR',
@@ -173,6 +176,20 @@ export const en: typeof fr = {
 			'Icons: Lucide — ISC licence',
 			'Apps: each app has its own licence (Quayline: GNU GPL version 3 or later)'
 		]
+	},
+	news: {
+		title: 'News',
+		intro:
+			'Notable new features and security fixes in each app, and announcements. The details of each version are in its release notes, on GitHub.',
+		feed: 'Subscribe (RSS)',
+		feedTitle: 'Meme-Pas-Dev — news',
+		kinds: { feature: 'New', security: 'Security', announcement: 'Announcement' },
+		appPage: 'Discover',
+		releaseNotes: 'Release notes',
+		readMore: 'Learn more',
+		homeEyebrow: 'News',
+		homeTitle: 'What’s new',
+		seeAll: 'All news'
 	},
 	notFound: {
 		title: 'Page not found',
