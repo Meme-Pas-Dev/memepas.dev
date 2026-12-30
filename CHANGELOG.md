@@ -1,5 +1,19 @@
 # Changelog / Journal des modifications
 
+## [1.4.1] - 2026-12-30
+
+### English
+
+- News: Quayline 1.17.2 (security fix for Linux).
+- Quayline page in English: the link to the full security model now leads to its
+  English version.
+
+### Français
+
+- Actualités : Quayline 1.17.2 (correctif de sécurité pour Linux).
+- Page Quayline en anglais : le lien vers le modèle de sécurité complet mène désormais
+  à sa version anglaise.
+
 ## [1.4.0] - 2026-12-27
 
 ### English

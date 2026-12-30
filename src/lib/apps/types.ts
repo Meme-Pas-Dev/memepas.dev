@@ -52,6 +52,8 @@ export interface AppContent {
 		resetLink?: string;
 		resetHref?: string;
 		modelLink: string;
+		/** Modèle de sécurité complet dans le dépôt, dans la langue de la page (ex. docs/security.md). */
+		modelPath: string;
 		reportLink: string;
 	};
 	/** Onglets d'installation ; fileId : fichier de la release dont dépend l'onglet (mention « Bientôt disponible » s'il manque). */

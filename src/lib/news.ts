@@ -29,6 +29,23 @@ export const newsKindPicto: Record<NewsKind, Picto> = {
 
 export const news: NewsEntry[] = [
 	{
+		id: 'quayline-1.17.2',
+		date: '2026-12-30',
+		app: 'quayline',
+		kind: 'security',
+		link: 'https://github.com/Meme-Pas-Dev/Quayline/releases/tag/v1.17.2',
+		content: {
+			fr: {
+				title: 'Quayline 1.17.2 : nouveau correctif de sécurité pour Linux',
+				text: 'Corrige une nouvelle faille dans une bibliothèque D-Bus : un seul message pouvait faire consommer beaucoup de mémoire à Quayline ou empêcher le verrouillage automatique du coffre (mise en veille, verrouillage de la session). Aucune exploitation connue, et le coffre et ses données n’ont jamais été exposés. Mise à jour recommandée pour tous les utilisateurs Linux. Le modèle de sécurité est désormais aussi disponible en anglais.'
+			},
+			en: {
+				title: 'Quayline 1.17.2: another security fix for Linux',
+				text: 'Fixes a new flaw in a D-Bus library: a single message could make Quayline use up a lot of memory or prevent the vault from locking automatically (sleep, session lock). No known exploitation, and the vault and its data were never exposed. Recommended update for all Linux users. The security model is now also available in English.'
+			}
+		}
+	},
+	{
 		id: 'quayline-1.17.1',
 		date: '2026-12-27',
 		app: 'quayline',

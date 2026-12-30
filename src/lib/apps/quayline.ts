@@ -203,6 +203,7 @@ export const quayline: AppDefinition = {
 				resetLink: 'Mot de passe oublié : repartir de zéro',
 				resetHref: 'https://github.com/Meme-Pas-Dev/Quayline#utilisation',
 				modelLink: 'Lire le modèle de sécurité complet',
+				modelPath: 'docs/securite.md',
 				reportLink: 'Signaler une faille'
 			},
 			install: [
@@ -441,7 +442,8 @@ export const quayline: AppDefinition = {
 					'The master password **cannot be recovered**. Backing up the vault file (it is encrypted) or making an encrypted export protects against losing the file, **not against forgetting the password**: keep it somewhere safe.',
 				resetLink: 'Forgotten password: start over',
 				resetHref: 'https://github.com/Meme-Pas-Dev/Quayline#usage',
-				modelLink: 'Read the full security model (in French)',
+				modelLink: 'Read the full security model',
+				modelPath: 'docs/security.md',
 				reportLink: 'Report a vulnerability'
 			},
 			install: [

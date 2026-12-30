@@ -144,7 +144,7 @@
 		</p>
 	</div>
 	<p class="security-links">
-		<a href="{repoUrl}/blob/main/docs/securite.md">{c.security.modelLink} ↗</a>
+		<a href="{repoUrl}/blob/main/{c.security.modelPath}">{c.security.modelLink} ↗</a>
 		<a href="{repoUrl}/blob/main/SECURITY.md">{c.security.reportLink} ↗</a>
 	</p>
 </section>
